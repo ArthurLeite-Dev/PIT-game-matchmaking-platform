@@ -1,133 +1,133 @@
 # 🎮 Co-Up: Play Better, Play Together
-projeto apresentado no Minas Summit
+Project presented at Minas Summit
 
-> Plataforma online voltada para o público gamer, oferecendo um ambiente digital onde os usuários possam se conectar, interagir e formar comunidades. O site funciona como um ponto de encontro virtual, permitindo que jogadores de diferentes perfis e regiões se encontrem, conversem, compartilhem experiências e desenvolvam relações sociais em torno de interesses comuns relacionados a jogos eletrônicos.
-
----
-
-## 📋 Índice
-
-- [Sobre o Projeto](#-sobre-o-projeto)
-- [Tecnologias](#-tecnologias)
-- [Pré-requisitos](#-pré-requisitos)
-- [Instalação](#-instalação)
-- [Configuração](#-configuração)
-- [Executando o Projeto](#-executando-o-projeto)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Funcionalidades Implementadas](#-funcionalidades-implementadas)
-- [API e Rotas](#-api-e-rotas)
-- [Contribuindo](#-contribuindo)
+> An online platform designed for gamers, providing a digital environment where users can connect, interact, and build communities. The site serves as a virtual meeting place, allowing players with different backgrounds and from different regions to meet, chat, share experiences, and build social relationships around shared interests in video games.
 
 ---
 
-## 🎯 Sobre o Projeto
+## 📋 Table of Contents
 
-O **Co-Up** é uma plataforma web completa que promove engajamento social, troca de informações e networking entre gamers. A plataforma não se limita apenas à interação casual, mas também fortalece a comunidade e incentiva a colaboração e o entretenimento dentro do universo dos games.
-
-### Principais Características
-
-- ✅ Sistema de autenticação com e-mail e senha
-- ✅ Perfis de jogadores personalizáveis com jogos favoritos, gêneros e estilos
-- ✅ Sistema de chamados (LFG - Looking for Group) para encontrar jogadores
-- ✅ Sistema de presença online em tempo quase real
-- ✅ Sugestões automáticas de jogadores compatíveis
-- ✅ Sistema de amizades e solicitações
-- ✅ Bloqueio e denúncia de usuários
-- ✅ Interface responsiva e moderna
-- 🚧 Login com Google (planejado, **não implementado**)
-- 🚧 Sistema de notificações (planejado, **não implementado**)
+- [About the Project](#-about-the-project)
+- [Technologies](#-technologies)
+- [Prerequisites](#-prerequisites)
+- [Installation](#-installation)
+- [Configuration](#-configuration)
+- [Running the Project](#-running-the-project)
+- [Project Structure](#-project-structure)
+- [Implemented Features](#-implemented-features)
+- [API and Routes](#-api-and-routes)
+- [Contributing](#-contributing)
 
 ---
 
-## 🛠️ Tecnologias
+## 🎯 About the Project
+
+**Co-Up** is a complete web platform that promotes social engagement, information sharing, and networking among gamers. The platform goes beyond casual interaction: it strengthens the community and encourages collaboration and entertainment in the world of gaming.
+
+### Key Features
+
+- ✅ Email and password authentication
+- ✅ Customizable player profiles with favorite games, genres, and playstyles
+- ✅ LFG (Looking for Group) calls to find players
+- ✅ Near real-time online presence
+- ✅ Automatic suggestions for compatible players
+- ✅ Friendships and friend requests
+- ✅ User blocking and reporting
+- ✅ Modern, responsive interface
+- 🚧 Google login (planned, **not implemented**)
+- 🚧 Notification system (planned, **not implemented**)
+
+---
+
+## 🛠️ Technologies
 
 ### Backend
 
 - **Node.js** + **TypeScript** (ES2022)
-- **Express.js** 5.1.0 (Framework web)
-- **Firebase Admin SDK** (Firestore Database)
-- **Nodemailer** (Envio de emails para denúncias)
+- **Express.js** 5.1.0 (web framework)
+- **Firebase Admin SDK** (Firestore database)
+- **Nodemailer** (email delivery for reports)
 
 ### Frontend
 
-- **EJS** + **ejs-mate** (Templating engine)
-- **CSS3** (Estilização customizada)
+- **EJS** + **ejs-mate** (templating engine)
+- **CSS3** (custom styling)
 - **JavaScript** (Vanilla)
 
-### Ferramentas de Desenvolvimento
+### Development Tools
 
-- **ESLint** + **Prettier** (Code quality)
+- **ESLint** + **Prettier** (code quality)
 - **tsx** (TypeScript execution)
-- **Multer** (Upload de arquivos)
+- **Multer** (file uploads)
 
-### Banco de Dados
+### Database
 
 - **Firebase Firestore** (NoSQL database)
 
 ---
 
-## 📦 Pré-requisitos
+## 📦 Prerequisites
 
 - **Node.js** >= 18.x
-- **npm** >= 9.x (ou yarn/pnpm)
-- Conta **Firebase** com projeto configurado
-- Credenciais do **Firebase Admin SDK** (arquivo de service account)
+- **npm** >= 9.x (or yarn/pnpm)
+- A configured **Firebase** project
+- **Firebase Admin SDK** credentials (service account file)
 
 ---
 
-## 🚀 Instalação
+## 🚀 Installation
 
-### 1. Clone o repositório
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ArthurLeite-Dev/PIT.git
-cd Pit-main
+git clone https://github.com/ArthurLeite-Dev/PIT-game-matchmaking-platform.git
+cd PIT-game-matchmaking-platform
 ```
 
-### 2. Instale as dependências
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure as variáveis de ambiente
+### 3. Configure environment variables
 
-Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
+Create a `.env` file in the project root with the following variables:
 
 ```env
 # Firebase
-FIREBASE_PROJECT_ID=seu-project-id
+FIREBASE_PROJECT_ID=your-project-id
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@seu-project.iam.gserviceaccount.com
-FIREBASE_WEB_API_KEY=sua-web-api-key
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@your-project.iam.gserviceaccount.com
+FIREBASE_WEB_API_KEY=your-web-api-key
 
-# Servidor
+# Server
 PORT=3000
 NODE_ENV=development
 
-# Email (Opcional - para denúncias)
+# Email (optional - for reports)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_SECURE=false
-SMTP_USER=seu-email@gmail.com
-SMTP_PASS=sua-senha-de-app
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
 ```
 
-**Nota:** Para obter as credenciais do Firebase:
-1. Acesse o [Firebase Console](https://console.firebase.google.com/)
-2. Selecione seu projeto
-3. Vá em **Configurações do Projeto** → **Contas de serviço**
-4. Clique em **Gerar nova chave privada**
+**Note:** To obtain Firebase credentials:
+1. Go to the [Firebase Console](https://console.firebase.google.com/).
+2. Select your project.
+3. Go to **Project settings** → **Service accounts**.
+4. Click **Generate new private key**.
 
 ---
 
-## ⚙️ Configuração
+## ⚙️ Configuration
 
 ### Firebase Setup
 
-1. Crie um projeto no [Firebase Console](https://console.firebase.google.com/)
-2. Ative o **Firestore Database**
-3. Configure as regras de segurança (exemplo básico para desenvolvimento):
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Firestore Database**.
+3. Configure security rules (basic example for development):
 
 ```javascript
 rules_version = '2';
@@ -140,377 +140,377 @@ service cloud.firestore {
 }
 ```
 
-4. Ative a **Authentication** com o provedor:
+4. Enable **Authentication** with the following provider:
    - Email/Password
-   - (Google pode ser configurado depois, mas o login com Google ainda não foi implementado no sistema)
+   - (Google can be configured later, but Google login has not yet been implemented in the application.)
 
-### Estrutura de Coleções no Firestore
+### Firestore Collections
 
-O projeto utiliza as seguintes coleções:
+The project uses the following collections:
 
-- `players` – Perfis de jogadores
-- `calls` – Chamados (LFG)
-- `friendships` – Amizades e solicitações
-- `presence` – Presença online
-- `blocks` – Bloqueios e denúncias
-- (coleções de notificações podem existir como estrutura, mas não há fluxo funcional para RF19)
+- `players` – Player profiles
+- `calls` – LFG calls
+- `friendships` – Friendships and requests
+- `presence` – Online presence
+- `blocks` – Blocks and reports
+- Notification collections may exist as a structure, but there is no functional flow for RF19.
 
 ---
 
-## 🎮 Executando o Projeto
+## 🎮 Running the Project
 
-### Modo Desenvolvimento
+### Development Mode
 
 ```bash
 npm run dev
 ```
 
-O servidor iniciará em `http://localhost:3000`.
+The server will start at `http://localhost:3000`.
 
-### Modo Produção
+### Production Mode
 
 ```bash
-# Compilar TypeScript
+# Compile TypeScript
 npm run build
 
-# Executar build
+# Run the build
 npm run start
 ```
 
-### Scripts Disponíveis
+### Available Scripts
 
 ```bash
-npm run dev          # Inicia em modo desenvolvimento (hot reload)
-npm run build        # Compila TypeScript para JavaScript
-npm run start        # Executa o build em produção
-npm run lint         # Executa ESLint
-npm run lint:fix     # Corrige problemas do ESLint automaticamente
-npm run format       # Formata código com Prettier
-npm run format:check # Verifica formatação sem modificar
+npm run dev          # Start in development mode (hot reload)
+npm run build        # Compile TypeScript to JavaScript
+npm run start        # Run the production build
+npm run lint         # Run ESLint
+npm run lint:fix     # Automatically fix ESLint issues
+npm run format       # Format code with Prettier
+npm run format:check # Check formatting without modifying files
 ```
 
 ---
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
-Pit-main/
+PIT-game-matchmaking-platform/
 ├── src/
-│   ├── config/           # Configurações (Firebase, env)
+│   ├── config/           # Configuration (Firebase, env)
 │   ├── controllers/      # Controllers (MVC)
-│   ├── interfaces/       # Interfaces e contratos
-│   ├── models/           # Modelos de dados
-│   ├── repositories/     # Camada de acesso a dados
-│   │   └── firebase/     # Implementações Firebase
-│   ├── services/         # Lógica de negócio
-│   ├── views/            # Templates EJS
-│   │   ├── auth/         # Páginas de autenticação
-│   │   ├── block/        # Páginas de bloqueio/denúncia
-│   │   ├── calls/        # Páginas de chamados
-│   │   ├── friends/      # Páginas de amigos
-│   │   └── presence/     # Widgets de presença
-│   ├── web/              # Middlewares e utilities web
-│   └── types/            # Definições de tipos TypeScript
-├── public/               # Arquivos estáticos
-│   ├── images/           # Imagens
-│   ├── css/              # Estilos CSS
-│   └── js/               # Scripts JavaScript
-├── dist/                 # Build compilado (gerado)
-├── .trash/               # Arquivos removidos (backup)
-├── docs/                 # Documentação
-├── index.ts              # Ponto de entrada
-├── package.json          # Dependências e scripts
-├── tsconfig.json         # Configuração TypeScript
-├── eslint.config.js      # Configuração ESLint
-└── .prettierrc           # Configuração Prettier
+│   ├── interfaces/       # Interfaces and contracts
+│   ├── models/           # Data models
+│   ├── repositories/     # Data access layer
+│   │   └── firebase/     # Firebase implementations
+│   ├── services/         # Business logic
+│   ├── views/            # EJS templates
+│   │   ├── auth/         # Authentication pages
+│   │   ├── block/        # Block/report pages
+│   │   ├── calls/        # LFG call pages
+│   │   ├── friends/      # Friends pages
+│   │   └── presence/     # Presence widgets
+│   ├── web/              # Web middleware and utilities
+│   └── types/            # TypeScript type definitions
+├── public/               # Static files
+│   ├── images/           # Images
+│   ├── css/              # CSS stylesheets
+│   └── js/               # JavaScript files
+├── dist/                 # Compiled build output (generated)
+├── .trash/               # Removed files (backup)
+├── docs/                 # Documentation
+├── index.ts              # Entry point
+├── package.json          # Dependencies and scripts
+├── tsconfig.json         # TypeScript configuration
+├── eslint.config.js      # ESLint configuration
+└── .prettierrc           # Prettier configuration
 ```
 
 ---
 
-## ✨ Funcionalidades Implementadas
+## ✨ Implemented Features
 
-**Status por RF:**
-✔️ Implementado · ⚠️ Parcialmente implementado · ❌ Não implementado
+**Status by requirement (RF):**
+✔️ Implemented · ⚠️ Partially implemented · ❌ Not implemented
 
-### 🧱 Bloco Base: Autenticação e Perfil
+### 🧱 Core Block: Authentication and Profile
 
-- ✔️ **RF01** — Criar conta
-  - Sistema completo de cadastro com validação
-  - Integração com onboarding após cadastro
+- ✔️ **RF01** — Create an account
+  - Complete sign-up system with validation
+  - Onboarding integration after registration
 
-- ✔️ **RF09** — Login com e-mail e senha
-  - Autenticação via Firebase Auth
-  - Sessão via cookies
+- ✔️ **RF09** — Log in with email and password
+  - Authentication via Firebase Auth
+  - Cookie-based sessions
 
-- ✔️ **RF10** — Recuperação de senha
-  - Envio de e-mail de redefinição via Firebase
+- ✔️ **RF10** — Password recovery
+  - Password reset email sent via Firebase
   - Endpoint: `POST /reset-password`
 
-- ✔️ **RF02** — Configurar perfil com nome, foto e jogos favoritos
-  - Onboarding completo na primeira entrada
-  - Upload de avatar
-  - Seleção de jogos, plataformas, idiomas, gêneros e estilos
+- ✔️ **RF02** — Set up a profile with a name, photo, and favorite games
+  - Complete first-time onboarding
+  - Avatar upload
+  - Selection of games, platforms, languages, genres, and playstyles
 
-- ✔️ **RF17** — Editar perfil
-  - Edição completa do perfil
-  - Atualização de todas as informações
+- ✔️ **RF17** — Edit a profile
+  - Complete profile editing
+  - Update all information
   - Endpoints: `GET /profile/edit`, `POST /profile/edit`
 
-- ❌ **RF11** — Login com Google (extra)
-  - Planejado para o futuro
-  - Endpoint `POST /google` ainda não implementado
+- ❌ **RF11** — Google login (additional feature)
+  - Planned for the future
+  - `POST /google` endpoint is not yet implemented
 
 ---
 
-### 🔍 Bloco de Busca e Matchmaking
+### 🔍 Search and Matchmaking Block
 
-- ✔️ **RF05** — Sistema de chamados (publicar convites)
-  - Criação de chamados LFG (Looking for Group)
-  - Filtros por jogo, plataforma, tipo (friendly/competitive), estilos
-  - Visualização e gerenciamento de chamados
-  - Participação em chamados
+- ✔️ **RF05** — LFG calls (publish invitations)
+  - Create LFG (Looking for Group) calls
+  - Filters by game, platform, type (friendly/competitive), and playstyles
+  - View and manage calls
+  - Join calls
   - Endpoints:
     - `GET /calls`
     - `POST /calls`
     - `POST /calls/:id/join`
 
-- ⚠️ **RF03** — Buscar jogadores por jogo e plataforma
-  - **Parcialmente implementado**
-  - Busca via listagem de chamados e presença online
-  - Filtros incluem `gameId` e `platform` nos chamados
+- ⚠️ **RF03** — Search for players by game and platform
+  - **Partially implemented**
+  - Search through the list of calls and online presence
+  - Calls can be filtered by `gameId` and `platform`
 
-- ⚠️ **RF07** — Filtros de busca (nível, objetivo, idioma, região, etc.)
-  - **Parcialmente implementado** via filtros em chamados:
+- ⚠️ **RF07** — Search filters (level, objective, language, region, etc.)
+  - **Partially implemented** through call filters:
     - `gameId`
     - `callFriendly` (friendly/competitive)
     - `playstyles`
     - `search`
-  - Filtros avançados de perfil (nível, região etc.) ainda não implementados
+  - Advanced profile filters (level, region, etc.) have not been implemented yet
 
-- ✔️ **RF16** — Sugestões automáticas de jogadores compatíveis
-  - Sistema de jogadores semelhantes baseado em:
-    - Jogos favoritos em comum
-    - Gêneros favoritos em comum
-    - Plataformas em comum
+- ✔️ **RF16** — Automatic suggestions for compatible players
+  - Similar-player matching based on:
+    - Shared favorite games
+    - Shared favorite genres
+    - Shared platforms
   - Endpoint: `GET /players/online/similar`
-  - Widget na home mostrando jogadores compatíveis
+  - Widget on the home page showing compatible players
 
 ---
 
-### 👥 Bloco de Interações e Conexões
+### 👥 Interaction and Connection Block
 
-- ✔️ **RF06** — Visualizar perfil de outros usuários
-  - Página completa de perfil
-  - Exibição de informações públicas
-  - Ações: adicionar amigo, denunciar/bloquear
+- ✔️ **RF06** — View other users' profiles
+  - Full profile page
+  - Display of public information
+  - Actions: add friend, report/block
   - Endpoint: `GET /profile/:uid`
 
-- ✔️ **RF04** — Adicionar jogador aos favoritos
-  - Sistema completo de amizades
-  - Envio e recebimento de solicitações
-  - Aceitar/rejeitar solicitações
-  - Lista de amigos
+- ✔️ **RF04** — Add a player to favorites
+  - Complete friendship system
+  - Send and receive friend requests
+  - Accept/reject requests
+  - Friends list
   - Endpoints:
     - `POST /friends/add`
     - `POST /friends/:uid/accept`
     - `POST /friends/:uid/reject`
 
-- ❌ **RF19** — Notificações de chamados aceitos
-  - **Não implementado**
-  - Não há fluxo funcional de notificação para eventos de chamados
+- ❌ **RF19** — Notifications for accepted calls
+  - **Not implemented**
+  - There is no functional notification flow for call events
 
-- ❌ **RF08** — Chat básico entre usuários
-  - **Não implementado**
+- ❌ **RF08** — Basic chat between users
+  - **Not implemented**
 
 ---
 
-### 🛡️ Bloco de Segurança e Controle
+### 🛡️ Safety and Moderation Block
 
-- ✔️ **RF13** — Bloquear jogadores
-  - Bloqueio completo de usuários
-  - Usuários bloqueados não aparecem nas listas
-  - Não é possível visualizar perfil de bloqueados
+- ✔️ **RF13** — Block players
+  - Complete user blocking
+  - Blocked users do not appear in lists
+  - Blocked users' profiles cannot be viewed
   - Endpoint: `POST /block/:uid`
 
-- ✔️ **RF14** — Denunciar comportamento inadequado
-  - Página de denúncia completa
-  - Instruções para envio de e-mail manual
-  - Bloqueio automático após denúncia
+- ✔️ **RF14** — Report inappropriate behavior
+  - Complete reporting page
+  - Instructions for sending a report email manually
+  - Automatic blocking after a report
   - Endpoints:
     - `GET /block/report/:uid`
     - `POST /block/report`
 
-- ❌ **RF20** — Avaliação pós-partida (nota + comentário)
-  - **Não implementado**
+- ❌ **RF20** — Post-match rating (score + comment)
+  - **Not implemented**
 
-- ❌ **RF18** — Chat restrito a jogadores verificados
-  - **Não implementado**
-
----
-
-### 🧹 Bloco de Gestão da Conta
-
-- ❌ **RF12** — Excluir conta e dados permanentemente
-  - **Não implementado**
-  - Requer fluxo via Firebase Admin SDK (ainda não desenvolvido)
-
-- ❌ **RF15** — Histórico de partidas jogadas
-  - **Não implementado**
-  - Estrutura de dados `Call` existe, mas não há visualização de histórico
+- ❌ **RF18** — Chat restricted to verified players
+  - **Not implemented**
 
 ---
 
-## 🔌 API e Rotas
+### 🧹 Account Management Block
 
-*Algumas rotas podem estar planejadas, mas não implementadas (especialmente login com Google e notificações).*
+- ❌ **RF12** — Permanently delete an account and its data
+  - **Not implemented**
+  - Requires a flow using Firebase Admin SDK (not yet developed)
 
-### Autenticação
-```
-POST   /signup              # Criar conta
-POST   /login               # Login com email/senha
-POST   /reset-password      # Solicitar redefinição de senha
-# POST /google              # (planejado) Login com Google - ainda não implementado
-GET    /login               # Página de login
-GET    /signup              # Página de cadastro
-```
+- ❌ **RF15** — Played-match history
+  - **Not implemented**
+  - The `Call` data structure exists, but there is no history view
 
-### Perfil
-```
-GET    /profile/:uid         # Visualizar perfil de outro jogador
-GET    /profile/edit         # Editar próprio perfil
-POST   /profile/edit         # Atualizar perfil
-POST   /onboarding           # Completar onboarding
-```
+---
 
-### Chamados (LFG)
+## 🔌 API and Routes
+
+*Some routes may be planned but not implemented (especially Google login and notifications).*
+
+### Authentication
 ```
-GET    /calls                # Listar chamados abertos
-POST   /calls                # Criar chamado
-GET    /calls/:id            # Detalhes do chamado
-POST   /calls/:id/join       # Participar de chamado
-POST   /calls/:id/close     # Fechar chamado
-POST   /calls/:id/leave     # Sair do chamado
+POST   /signup              # Create an account
+POST   /login               # Log in with email/password
+POST   /reset-password      # Request a password reset
+# POST /google              # (planned) Google login - not yet implemented
+GET    /login               # Login page
+GET    /signup              # Sign-up page
 ```
 
-### Amigos
+### Profile
 ```
-GET    /friends              # Listar amigos e solicitações
-POST   /friends/add         # Enviar solicitação de amizade
-POST   /friends/:uid/accept # Aceitar solicitação
-POST   /friends/:uid/reject # Rejeitar solicitação
-POST   /friends/:uid/remove # Remover amigo
-```
-
-### Presença
-```
-POST   /presence/online           # Marcar como online
-POST   /presence/offline          # Marcar como offline
-POST   /presence/ping             # Heartbeat de presença
-GET    /players/online            # Listar jogadores online
-GET    /players/online/similar    # Jogadores similares
+GET    /profile/:uid         # View another player's profile
+GET    /profile/edit         # Edit your own profile
+POST   /profile/edit         # Update a profile
+POST   /onboarding           # Complete onboarding
 ```
 
-### Notificações (planejado, não implementado)
+### Calls (LFG)
 ```
-# GET    /notifications            # (planejado) Listar notificações
-# POST   /notifications/:id/read   # (planejado) Marcar como lida
-# DELETE /notifications/:id        # (planejado) Deletar notificação
-```
-
-### Bloqueio/Denúncia
-```
-GET    /block/report/:uid    # Página de denúncia
-POST   /block/report         # Enviar denúncia
-POST   /block/:uid           # Bloquear usuário
-POST   /block/unblock/:uid   # Desbloquear usuário
+GET    /calls                # List open calls
+POST   /calls                # Create a call
+GET    /calls/:id             # Call details
+POST   /calls/:id/join       # Join a call
+POST   /calls/:id/close      # Close a call
+POST   /calls/:id/leave      # Leave a call
 ```
 
-### Outras
+### Friends
 ```
-GET    /home                 # Página inicial
-GET    /terms                # Termos de uso
+GET    /friends              # List friends and requests
+POST   /friends/add          # Send a friend request
+POST   /friends/:uid/accept  # Accept a friend request
+POST   /friends/:uid/reject  # Reject a friend request
+POST   /friends/:uid/remove  # Remove a friend
+```
+
+### Presence
+```
+POST   /presence/online           # Mark as online
+POST   /presence/offline          # Mark as offline
+POST   /presence/ping             # Presence heartbeat
+GET    /players/online            # List online players
+GET    /players/online/similar    # Similar players
+```
+
+### Notifications (planned, not implemented)
+```
+# GET    /notifications            # (planned) List notifications
+# POST   /notifications/:id/read   # (planned) Mark a notification as read
+# DELETE /notifications/:id        # (planned) Delete a notification
+```
+
+### Blocking/Reporting
+```
+GET    /block/report/:uid    # Reporting page
+POST   /block/report         # Submit a report
+POST   /block/:uid           # Block a user
+POST   /block/unblock/:uid   # Unblock a user
+```
+
+### Other
+```
+GET    /home                 # Home page
+GET    /terms                # Terms of service
 GET    /health               # Health check
-GET    /                     # Redireciona para /home ou /login
+GET    /                     # Redirect to /home or /login
 ```
 
 ---
 
 ## 🎨 Interface
 
-A interface foi desenvolvida com foco em:
+The interface was designed with a focus on:
 
-- **Design moderno**: UI/UX inspirada em aplicativos gaming
-- **Responsividade**: Totalmente responsivo para mobile, tablet e desktop
-- **Tema escuro**: Design dark theme focado em conforto visual para gamers
-- **Acessibilidade**: Estrutura semântica e contraste adequado
-
----
-
-## 📝 Checklist Geral de Funcionalidades
-
-*Consolidação final dos RFs*
-
-- ✔️ Cadastro de usuários
-- ✔️ Login com autenticação (e-mail/senha)
-- ✔️ Perfil de usuário com jogos favoritos (onboarding + edição)
-- ⚠️ Busca por jogadores com filtros (parcial — via chamados/presença)
-- ✔️ Sistema de chamados para partidas
-- ✔️ Visualização de perfil de outros jogadores
-- ✔️ Adição de favoritos (amizades)
-- ❌ Chat interno entre jogadores
-- ✔️ Redefinição de senha
-- ❌ Login com Google
-- ❌ Exclusão de conta e dados
-- ✔️ Bloqueio de usuários
-- ✔️ Denúncia de comportamento
-- ❌ Histórico de partidas
-- ✔️ Sugestão automática de jogadores compatíveis
+- **Modern design**: UI/UX inspired by gaming applications
+- **Responsiveness**: Fully responsive on mobile, tablet, and desktop
+- **Dark theme**: Dark-themed design focused on visual comfort for gamers
+- **Accessibility**: Semantic structure and appropriate contrast
 
 ---
 
-## 🚧 Funcionalidades Pendentes
+## 📝 Overall Feature Checklist
 
-### Alta Prioridade
-- ❌ Sistema de chat entre usuários (RF08)
-- ❌ Histórico de partidas jogadas (RF15)
-- ❌ Avaliação pós-partida (RF20)
+*Final consolidation of requirements (RFs)*
 
-### Média Prioridade
-- ❌ Busca avançada de jogadores fora dos chamados (RF03/RF07 completos)
-- ❌ Verificação de usuários (para chat restrito — RF18)
-- ❌ Sistema de notificações funcional (RF19)
-
-### Baixa Prioridade
-- ❌ Login com Google (RF11)
-- ❌ Notificações push
-- ❌ Integração com Discord
-- ❌ Sistema de grupos/clãs
-- ❌ Sistema de badges e conquistas
-
----
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/NomeDaFeature`)
-3. Commit suas mudanças (`git commit -m 'Add feature X'`)
-4. Push para a branch (`git push origin feature/NomeDaFeature`)
-5. Abra um Pull Request
+- ✔️ User registration
+- ✔️ User login (email/password)
+- ✔️ User profile with favorite games (onboarding + editing)
+- ⚠️ Player search with filters (partial — through calls/presence)
+- ✔️ LFG call system
+- ✔️ View other players' profiles
+- ✔️ Add favorites (friendships)
+- ❌ In-app chat between players
+- ✔️ Password reset
+- ❌ Google login
+- ❌ Account and data deletion
+- ✔️ User blocking
+- ✔️ Behavior reporting
+- ❌ Match history
+- ✔️ Automatic suggestions for compatible players
 
 ---
 
-## 📄 Licença
+## 🚧 Pending Features
 
-Este projeto foi desenvolvido como trabalho acadêmico para a turma 3A2, 2025, COTEMIG.
+### High Priority
+- ❌ Chat between users (RF08)
+- ❌ Played-match history (RF15)
+- ❌ Post-match rating (RF20)
+
+### Medium Priority
+- ❌ Advanced player search outside of calls (full RF03/RF07)
+- ❌ User verification (for restricted chat — RF18)
+- ❌ Functional notification system (RF19)
+
+### Low Priority
+- ❌ Google login (RF11)
+- ❌ Push notifications
+- ❌ Discord integration
+- ❌ Group/clan system
+- ❌ Badge and achievement system
 
 ---
 
-## 📧 Contato
+## 🤝 Contributing
 
-Para dúvidas ou sugestões sobre o projeto, entre em contato através do email de suporte:
+1. Fork the project.
+2. Create a branch for your feature (`git checkout -b feature/FeatureName`).
+3. Commit your changes (`git commit -m 'Add feature X'`).
+4. Push to the branch (`git push origin feature/FeatureName`).
+5. Open a pull request.
+
+---
+
+## 📄 License
+
+This project was developed as an academic project for class 3A2, 2025, at COTEMIG.
+
+---
+
+## 📧 Contact
+
+For questions or suggestions about the project, contact the support email:
 
 **suporte.coup@gmail.com**
 
 ---
 
-**Desenvolvido com ❤️ pela equipe Co-Up**
+**Developed with ❤️ by the Co-Up team**
